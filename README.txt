@@ -1,19 +1,13 @@
-QUIZ STUDIO — PUBLIC APP, PRIVATE QUESTIONS
+Quiz Studio — Update 2
 
-UPLOAD ONLY THESE FILES TO THE GITHUB REPOSITORY.
-The index.html in this folder contains no bundled American Revolution question sets.
-Do NOT upload your JSON backups or the private migration helper.
+Upload all files in this folder to the ROOT of the existing GitHub repository (quiz-studio), replacing files with the same names. Do NOT upload private quizzes or JSON backups.
 
-1. Export backup from your current local Quiz Studio (More → Export backup).
-2. Open the separately downloaded PRIVATE migration HTML locally and convert the backup to preserve the bundled American Revolution sets. It runs offline; the private content never needs to be uploaded.
-3. Create a public GitHub repository called quiz-studio (https://github.com/new).
-4. Upload the contents of THIS folder at repository root, including index.html, sw.js, icons, manifest.webmanifest and .nojekyll. Do not upload the zip file itself.
-5. In repository Settings → Pages choose Deploy from a branch, main, /(root), Save.
-6. Visit https://YOUR-USERNAME.github.io/quiz-studio/ on Edge.
-7. More → Restore backup; select the converted private JSON. Check quizzes and progress.
-8. Edge menu (...) → Apps → Install this site as an app; pin it.
+Includes: refined layout, periodic table (Fill / Progressive Clues), 40 essential elements and all 118 mode.
 
-Future Quiz Studio application updates: publish replacement app files to this same repository. You will not need to replace a local HTML desktop app.
-Future quiz content: import TSV/CSV or JSON backups inside the app, never publish them in the GitHub repository.
+Existing quiz data uses the unchanged localStorage key quiz-studio-v1. Periodic-table progress uses a separate key quiz-studio-periodic-v1.
 
-DATA SAFETY: Local browser storage on the hosted site is separate from file:// storage; clearing browser site data or switching browsers may erase it. Maintain periodic JSON backups. The public application is not a password-protected service. People sharing your Windows user / browser profile may see your local content.
+Before updating: Export backup in your installed app.
+
+After publishing: refresh or restart the Edge app.
+
+GitHub Pages URL: https://lucas-pitt1.github.io/quiz-studio/
