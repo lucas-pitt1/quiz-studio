@@ -1,13 +1,17 @@
-Quiz Studio — Update 2
+QUIZ STUDIO V3 — PUBLIC APPLICATION FILES ONLY
 
-Upload all files in this folder to the ROOT of the existing GitHub repository (quiz-studio), replacing files with the same names. Do NOT upload private quizzes or JSON backups.
+Publish all files here to the ROOT of your existing GitHub Pages repository: index.html, studio-v3.css, mythology.js, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, .nojekyll. README.txt is optional.
 
-Includes: refined layout, periodic table (Fill / Progressive Clues), 40 essential elements and all 118 mode.
+Do NOT upload JSON backups or quiz import CSV/TSV files to your public repository.
 
-Existing quiz data uses the unchanged localStorage key quiz-studio-v1. Periodic-table progress uses a separate key quiz-studio-periodic-v1.
+New features:
+- Folder-focused home screen
+- Periodic clue mode: larger clues, random/previous/next, wrong answers reveal another clue and do not give away the correct answer
+- Periodic Explore & Revise: 118 clickable elements, curated historical notes on selected elements; uncurated discovery facts explicitly labelled rather than invented
+- Greek mythology trees: Primordials/Titans/Olympians, Thebes, Troy; explore, hidden names, click-from-clue
+- Quiz Studio question data and sessions use the same localStorage schema as before
+- New mythology progress is included in exported JSON backups.
 
-Before updating: Export backup in your installed app.
+Before upgrading: in Quiz Studio choose More > Export backup and save it privately.
 
-After publishing: refresh or restart the Edge app.
-
-GitHub Pages URL: https://lucas-pitt1.github.io/quiz-studio/
+If the desktop app looks old after publishing, open the live Pages URL to verify deployment then close/reopen app and press Ctrl+R. Cached code updates may take a second reload; do NOT clear Edge site data (it includes private quizzes).
