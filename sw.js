@@ -1,10 +1,15 @@
-// Cache public application code only. Private quizzes and saved study history stay in browser storage.
-const NAME='quiz-studio-public-shell-v5';
-const ASSETS=['./','./index.html','./studio-v3.css','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('quiz-studio-public-shell-')&&k!==NAME).map(k=>caches.delete(k)))),self.clients.claim()])));
-self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
- if(e.request.mode==='navigate'){e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{if(r.ok)caches.open(NAME).then(c=>c.put('./index.html',r.clone()));return r}).catch(()=>caches.match('./index.html')));return}
- e.respondWith(fetch(e.request).then(r=>{if(r.ok)caches.open(NAME).then(c=>c.put(e.request,r.clone()));return r}).catch(()=>caches.match(e.request)));
+/* Public application shell only: no user quizzes, answers or progress are cached here. */
+const CACHE='quiz-studio-public-shell-v6';
+const ASSETS=['./','./index.html','./studio-v3.css','./studio-6.css','./studio-6.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(Promise.all([
+ caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('quiz-studio-public-shell-')&&k!==CACHE).map(k=>caches.delete(k)))),
+ self.clients.claim()
+])));
+self.addEventListener('fetch',event=>{
+ const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
+ if(req.mode==='navigate'){
+   event.respondWith(fetch(req,{cache:'no-store'}).then(res=>{if(res.ok)caches.open(CACHE).then(c=>c.put('./index.html',res.clone()));return res}).catch(()=>caches.match('./index.html')));return;
+ }
+ event.respondWith(fetch(req,{cache:'no-cache'}).then(res=>{if(res.ok)caches.open(CACHE).then(c=>c.put(req,res.clone()));return res}).catch(()=>caches.match(req)));
 });
