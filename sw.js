@@ -1,6 +1,6 @@
 // Cache public application code only. Private quizzes and saved study history stay in browser storage.
-const NAME='quiz-studio-public-shell-v3';
-const ASSETS=['./','./index.html','./studio-v3.css','./mythology.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const NAME='quiz-studio-public-shell-v5';
+const ASSETS=['./','./index.html','./studio-v3.css','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('quiz-studio-public-shell-')&&k!==NAME).map(k=>caches.delete(k)))),self.clients.claim()])));
 self.addEventListener('fetch',e=>{

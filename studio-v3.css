@@ -97,3 +97,13 @@ header{height:66px;background:#fff;border-bottom:1px solid #e5eae8}header strong
 .myth-info input{width:100%;margin:8px 0 9px}.myth-info #mythCheck{width:100%}.myth-feedback{font-size:12px;margin:14px 0;line-height:1.5}.myth-feedback.success{color:#267853}.myth-feedback.error{color:#b4543c}.myth-actions{display:flex;gap:8px;margin:16px 0}.myth-source{margin-top:25px;border-top:1px solid #ebefec;padding-top:14px;color:#879b90;font-size:11px;line-height:1.55}
 @media(max-width:1280px){#folderGrid{grid-template-columns:repeat(2,minmax(160px,1fr))}.period-workspace,.myth-layout{grid-template-columns:1fr}.period-task,.myth-info{position:relative;top:0;max-height:none}.myth-scroll{max-height:65vh}}
 @media(max-width:760px){#appLayout main{padding:20px 15px 50px!important}#folderGrid{grid-template-columns:1fr 1fr;gap:9px}#folderGrid .foldertile{min-height:112px;padding:15px;gap:7px}#folderGrid .foldertile strong{font-size:13px}#folderGrid .foldertile .folderemoji{display:none}.myth-toolbar select{min-width:190px}.clue-jump{display:flex;flex-direction:column}}
+
+/* Periodic table: formal group headings and named families */
+.period-group-numbers{display:grid;grid-template-columns:repeat(18,minmax(31px,1fr));gap:3px;min-width:685px;margin:0 0 8px;color:#5d747e;font-size:11px;font-weight:650;text-align:center}
+.period-group-numbers span{padding:3px 0;background:#f1f5f6;border-radius:3px}
+.period-group-legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid #e7eced}
+.family-chip{font-size:11px;font-weight:550;border:1px solid #dee5e7;border-radius:5px;background:#f9fbfb;color:#33525e;padding:6px 8px;cursor:pointer}
+.family-chip:hover{background:#e9f3f1;border-color:#a2c9be}
+.period-group-question{margin:12px 0 16px;background:#ecf4f1;border-left:3px solid #38846f;padding:18px 14px;font-size:24px;line-height:1.3;font-weight:650;color:#173f3b;border-radius:4px}
+.period-group-result{font-size:14px;line-height:1.55;color:#556b73;min-height:68px}.period-group-result.result-good{color:#257453}.period-group-result.result-bad{color:#a63d37}
+@media(max-width:900px){.period-group-numbers{min-width:685px}}

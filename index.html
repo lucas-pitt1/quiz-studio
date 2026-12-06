@@ -98,15 +98,17 @@ header small{color:#87949a;font-size:9px;font-weight:650;letter-spacing:1.2px}he
 .period-task{padding:23px 20px;min-height:260px}.task-eyebrow{font-size:10px;color:#7a9c94;font-weight:670;letter-spacing:.8px;margin-bottom:9px}.period-task h2{font-size:19px;font-weight:630;letter-spacing:-.4px;line-height:1.3;margin:0 0 10px}.period-task p{font-size:12px;color:#839199;line-height:1.65;margin:0 0 19px}.period-task label{display:block;font-size:11px;color:#667a83;margin-bottom:7px}.period-task input{width:100%;border:1px solid #dce4e5;border-radius:7px;padding:11px;font-size:13px;margin-bottom:10px}.period-task button.primary{width:100%}.clue-line{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eef1f2}.clue-line span{font-size:10px;color:#96a8ab;padding-top:3px}.clue-line p{color:#304952;font-size:12px;margin:0;line-height:1.5}.clue-actions{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}.clue-actions button{font-size:11px;padding:7px 9px}.clue-score{font-size:11px;color:#84949a;margin:10px 0}.period-feedback{margin:17px 0 0;padding:11px;border-radius:7px;font-size:12px}.period-feedback.good{background:#e8f4ec;color:#26714c}.period-feedback.bad{background:#f9edec;color:#a24b42}.period-feedback.neutral{background:#f2f4f4;color:#64757c}.period-tip{margin-top:25px;padding-top:15px;border-top:1px solid #eff1f2;color:#9aa5aa;font-size:10.5px;line-height:1.5}
 @media(max-width:1220px){.period-workspace{grid-template-columns:1fr}.period-task{min-height:0}.period-grid{grid-template-rows:repeat(10,50px)}}
 @media(max-width:760px){#navPane{width:100%;max-height:235px;top:0;position:relative;overflow:auto}#appLayout main{width:100%;padding:24px 16px 50px}header{padding:0 17px}.dashboard-stats{display:grid;grid-template-columns:1fr 1fr}.dashboard-stat:nth-child(2){border-right:none}.library-card{grid-template-columns:minmax(0,1fr) auto}.period-titleline h1{font-size:27px}.period-table-panel,.period-task{padding:14px}.period-headrow{align-items:stretch}.period-workspace{gap:11px}.period-grid{grid-template-columns:repeat(18,37px);grid-template-rows:repeat(10,48px)}}
-</style><link rel="stylesheet" href="./studio-v3.css"></head>
+</style><link rel="stylesheet" href="./studio-v3.css"><style id="quiz-studio-v5-styles">
+.bulkmovebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 14px;background:#eef3f4;border:1px solid #d9e2e4;border-radius:12px;margin:0 0 12px;font-size:13px;color:#334755}.bulkmovebar.hide{display:none}.bulkmovebar select{min-width:190px;max-width:320px;padding:9px;border:1px solid #d5dfe4;border-radius:8px;background:#fff}.bulk-select-all{display:flex;align-items:center;gap:6px;white-space:nowrap}.bulk-select-control{display:flex;align-items:center;padding:10px;cursor:pointer}.bulk-select-control input,.bulk-select-all input{width:16px;height:16px;accent-color:#246a62}.universal-import-row{display:grid;gap:9px;border:1px solid #dfe7ea;border-radius:12px;padding:15px;margin:12px 0;background:#fff}.universal-import-row strong{font-size:14px;overflow-wrap:anywhere}.universal-import-row small{color:#6c7986}.universal-import-row label:not(.import-checkbox){display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#526575}.universal-import-row input:not([type=checkbox]){padding:10px;border:1px solid #ccd9df;border-radius:8px;font-size:13px}.universal-import-row .import-checkbox{display:flex;align-items:center;gap:7px;font-size:13px}.bulk-import-warning{padding:12px;background:#faeaea;color:#8c3939;border-radius:8px;overflow-wrap:anywhere}#universalPreview{max-height:54vh;overflow:auto;padding-right:6px}#universalImportActions{position:sticky;bottom:0;background:#fff;padding:14px 0}.library-card{gap:9px}
+</style>
+</head>
 <body><header><div><small>PRIVATE STUDY LIBRARY</small><strong>Quiz Studio<span style="color:#79cbb3">.</span></strong></div><button id="homeBtn">⌂ &nbsp; Library</button></header>
-<div id="appLayout"><aside id="navPane"><div class="sidehead"><span>COLLECTIONS</span><button id="navCollapse" title="Collapse folders" aria-label="Collapse all folders">−</button></div><button id="navAll" class="navall">▦ &nbsp; All quizzes</button><div class="side-group-caption">INTERACTIVE STUDY</div><button id="periodicNav" class="navall periodic-nav" type="button"><span class="periodic-nav-icon">▦</span> &nbsp; Periodic table</button><button id="mythNav" class="navall" type="button"><span class="periodic-nav-icon">◇</span> &nbsp; Mythology trees</button><div class="side-group-caption">QUIZ FOLDERS</div><div id="navTree" class="navtree"></div><div class="sidefoot"><span class="sidebar-dot"></span> Your personal quiz archive</div></aside><main><section id="library"><div class="intro row"><div><h1>My library</h1><p class="quiet-subtitle">Select a collection to begin studying.</p></div><div class="row"><button class="primary" id="newQuizBtn">＋ New quiz</button><div class="more-wrap"><button class="secondary" id="moreLibraryBtn" type="button" aria-expanded="false" aria-controls="libraryMore">••• <span class="more-label">More</span></button><div class="library-more hide" id="libraryMore"><button class="secondary" id="batchBtn">Import Anki levels</button><button class="secondary" id="importBtn">Import CSV / TSV</button><button id="backupBtn" class="secondary">Export backup</button><button id="restoreBtn" class="secondary">Restore backup</button></div></div></div></div><div class="toolbar"><input id="librarySearch" class="search" placeholder="Search all quizzes and questions…" aria-label="Search library"><button id="toggleMixer" class="secondary">⚄ Build mixed quiz</button></div><div id="storageStatus" class="statusbar" aria-live="polite"></div><div id="bulkNotice" class="bulknotice hide"></div><div id="difficultyLegend" class="difficulty-legend"></div><div id="mixPanel" class="mixpanel hide"><h2 id="mixerTitle">Build a mixed-topic quiz</h2><p id="mixerIntro" style="margin:0;color:var(--muted);font-size:13px">Select folders (including their subfolders), choose the question count, and create a saved mixed quiz to practise.</p><div id="mixScopes" class="mixoptions"></div><div class="mixfields"><label>Questions<input id="mixCount" type="number" min="1" max="10000" value="60"></label><label>Quiz name<input id="mixName" type="text" value="Mixed revision" maxlength="100"></label><button id="mixBuild" class="primary">Create mixed quiz</button></div><div id="mixMessage" class="search-summary"></div></div><div id="searchSummary" class="search-summary hide"></div><div id="searchHits" class="search-hits hide"></div><div id="folderBar" class="folderbar"></div><div id="libraryOverview" class="library-overview"></div><div id="folderHero" class="folder-hero hide"></div><div class="manage"><button id="createFolder" class="secondary folderaction">＋ New folder here</button><button id="renameFolder" class="secondary folderaction hide">Rename folder</button><button id="deleteFolder" class="secondary folderaction hide">Delete empty folder</button></div><div class="folder-section"><h2>Browse subjects</h2><div id="folderGrid" class="foldergrid"></div></div><div class="quiz-section"><div class="quiz-section-heading"><h2>Quizzes</h2><div class="quiz-filters" id="quizFilters"><button data-filter="all" class="filter-chip selected">All</button><button data-filter="new" class="filter-chip">Not started</button><button data-filter="active" class="filter-chip">In progress</button><button data-filter="done" class="filter-chip">Completed</button></div><label class="sort-wrap">Sort <select id="quizSort"><option value="name">Name</option><option value="progress">Progress</option><option value="score">Score</option><option value="questions">Questions</option></select></label></div><div id="cards" class="cards"></div></div></section>
+<div id="appLayout"><aside id="navPane"><div class="sidehead"><span>COLLECTIONS</span><button id="navCollapse" title="Collapse folders" aria-label="Collapse all folders">−</button></div><button id="navAll" class="navall">▦ &nbsp; All quizzes</button><div class="side-group-caption">INTERACTIVE STUDY</div><button id="periodicNav" class="navall periodic-nav" type="button"><span class="periodic-nav-icon">▦</span> &nbsp; Periodic table</button><div class="side-group-caption">QUIZ FOLDERS</div><div id="navTree" class="navtree"></div><div class="sidefoot"><span class="sidebar-dot"></span> Your personal quiz archive</div></aside><main><section id="library"><div class="intro row"><div><h1>My library</h1><p class="quiet-subtitle">Select a collection to begin studying. <span title="Application build" style="font-size:11px;color:#7c8a99;margin-left:10px">v5.0 · Universal bulk import</span></p></div><div class="row"><button class="primary" id="newQuizBtn">＋ New quiz</button><div class="more-wrap"><button class="secondary" id="moreLibraryBtn" type="button" aria-expanded="false" aria-controls="libraryMore">••• <span class="more-label">More</span></button><div class="library-more hide" id="libraryMore"><button class="secondary" id="universalImportBtn">Bulk import &amp; organise</button><button class="secondary" id="batchBtn">Legacy Anki importer</button><button class="secondary" id="importBtn">Import CSV / TSV</button><button id="backupBtn" class="secondary">Export backup</button><button id="restoreBtn" class="secondary">Restore backup</button></div></div></div></div><div class="toolbar"><input id="librarySearch" class="search" placeholder="Search all quizzes and questions…" aria-label="Search library"><button id="toggleMixer" class="secondary">⚄ Build mixed quiz</button></div><div id="storageStatus" class="statusbar" aria-live="polite"></div><div id="bulkNotice" class="bulknotice hide"></div><div id="difficultyLegend" class="difficulty-legend"></div><div id="mixPanel" class="mixpanel hide"><h2 id="mixerTitle">Build a mixed-topic quiz</h2><p id="mixerIntro" style="margin:0;color:var(--muted);font-size:13px">Select folders (including their subfolders), choose the question count, and create a saved mixed quiz to practise.</p><div id="mixScopes" class="mixoptions"></div><div class="mixfields"><label>Questions<input id="mixCount" type="number" min="1" max="10000" value="60"></label><label>Quiz name<input id="mixName" type="text" value="Mixed revision" maxlength="100"></label><button id="mixBuild" class="primary">Create mixed quiz</button></div><div id="mixMessage" class="search-summary"></div></div><div id="searchSummary" class="search-summary hide"></div><div id="searchHits" class="search-hits hide"></div><div id="folderBar" class="folderbar"></div><div id="libraryOverview" class="library-overview"></div><div id="folderHero" class="folder-hero hide"></div><div class="manage"><button id="createFolder" class="secondary folderaction">＋ New folder here</button><button id="renameFolder" class="secondary folderaction hide">Rename folder</button><button id="deleteFolder" class="secondary folderaction hide">Delete empty folder</button></div><div class="folder-section"><h2>Browse subjects</h2><div id="folderGrid" class="foldergrid"></div></div><div class="quiz-section"><div class="quiz-section-heading"><h2>Quizzes</h2><div class="quiz-filters" id="quizFilters"><button data-filter="all" class="filter-chip selected">All</button><button data-filter="new" class="filter-chip">Not started</button><button data-filter="active" class="filter-chip">In progress</button><button data-filter="done" class="filter-chip">Completed</button></div><label class="sort-wrap">Sort <select id="quizSort"><option value="name">Name</option><option value="progress">Progress</option><option value="score">Score</option><option value="questions">Questions</option></select></label></div><div id="bulkMoveBar" class="bulkmovebar hide"></div><div id="cards" class="cards"></div></div></section>
 <section id="study" class="hide"><div class="quiz-head"><button class="plain" id="backBtn">← All quizzes</button><h1 id="quizTitle"></h1><div class="statline"><span><b id="doneCount">0</b> answered</span><span><b id="rightCount">0</b> correct</span><span><b id="remainingCount">0</b> remaining</span><span class="score-highlight"><b id="accuracyCount">—</b> accuracy</span></div><div id="studyOutcome" class="study-outcome hide"></div><div class="meter"><div id="bar"></div></div></div><div id="studyLegend" class="difficulty-legend study-legend"></div><div class="controls"><label for="mode">View</label><select id="mode"><option value="single">One question at a time</option><option value="list">Full quiz list</option></select><button class="secondary" id="shuffleBtn">⇄ Shuffle</button><button class="secondary" id="missedBtn">↻ Retry missed</button><button class="secondary" id="resetBtn">Reset quiz</button></div>
 <div id="singleArea" class="study-area"><div class="row"><div class="question-number" id="counter"></div><div id="singleRating"></div><div class="pill" id="tag"></div></div><div class="prompt" id="prompt"></div><div class="answerline"><input id="entry" class="answer" autocomplete="off" spellcheck="false" placeholder="Type your answer…" aria-label="Type your answer"><button class="primary" id="checkBtn">Check ↵</button></div><div id="feedback" class="feedback hide"></div><div class="footactions"><button class="plain" id="revealBtn">Reveal answer</button><div style="display:flex;gap:9px"><button class="secondary" id="prevBtn">← Previous</button><button class="primary" id="nextBtn">Next →</button></div></div></div>
 <div id="listArea" class="hide"><div class="msg" style="margin:0 0 16px">Type an answer and press Enter to check it. Correct answers are shown in green. You can use “Reveal all” after you've tried the questions.</div><div class="row" style="margin-bottom:14px"><button class="secondary" id="revealAll">Reveal all answers</button><span id="listCount" class="pill"></span></div><div id="gridList" class="gridlist"></div></div></section>
-<section id="periodicStudy" class="hide"><div class="period-titleline"><button id="periodBack" class="plain" type="button">← Library</button><div class="period-eyebrow">INTERACTIVE STUDY · CHEMISTRY</div><h1>The periodic table</h1><p id="periodModeCaption">Practice locations, names and chemical symbols.</p></div><div class="period-headrow"><div class="period-modes" role="group" aria-label="Periodic table quiz mode"><button type="button" class="is-active" data-pmode="fill">Fill the table</button><button type="button" data-pmode="clue">Identify from clues</button><button type="button" data-pmode="reference">Explore & revise</button></div><div class="period-controls"><label for="periodScope">Study set</label><select id="periodScope"><option value="core">Essential 40</option><option value="all">All 118</option></select><button id="periodReset" class="period-reset" type="button" title="Clear periodic table progress">Reset</button></div></div><div class="period-workspace"><div class="period-table-panel"><div class="period-topline"><strong>Element positions</strong><span id="periodStat"></span></div><div class="period-progress"><span id="periodBar"></span></div><div class="period-scroll"><div id="elementGrid" class="period-grid" role="group" aria-label="Interactive periodic table"></div></div><div class="period-table-footer"><span><i class="key-dot k-blue"></i> s-block</span><span><i class="key-dot k-coral"></i> d-block</span><span><i class="key-dot k-gold"></i> p-block</span><span><i class="key-dot k-purple"></i> f-block</span></div></div><aside class="period-task"><div id="periodFillTools"><div class="task-eyebrow">FILL MODE</div><h2 id="periodSelected">Select a blank square to answer</h2><p>Type the element's name or symbol. Completed squares stay revealed.</p><label for="periodEntry">Your answer</label><input id="periodEntry" autocomplete="off" spellcheck="false" placeholder="Element name or symbol" disabled><button id="periodCheck" class="primary" disabled>Check answer ↵</button></div><div id="periodClueTools" class="hide"><div class="task-eyebrow">CLUE MODE</div><h2 id="periodClueTitle">Which element is this?</h2><p>Click the element in the table. Every extra clue reduces your points.</p><div id="periodClues"></div><div class="clue-actions"><button id="periodHint" class="secondary">Reveal next clue</button><button id="periodSkip" class="secondary">Skip</button></div><div id="periodClueScore" class="clue-score"></div><div class="clue-jump"><button id="periodPrevious" class="secondary" type="button">← Previous</button><button id="periodRandom" class="secondary" type="button">Random element ↻</button><button id="periodNext" class="primary" type="button">Next →</button></div></div><div id="periodReferenceTools" class="hide"><div class="task-eyebrow">REFERENCE DESK</div><h2 id="periodReferenceTitle">Choose an element</h2><p class="reference-instruction">Select any square to explore its history, discovery and distinguishing properties.</p><div id="periodReferenceBody" class="reference-body"></div><button type="button" class="secondary" id="periodReferenceRandom">Explore random element ↻</button></div><div id="periodFeedback" class="period-feedback hide" aria-live="polite"></div><div class="period-tip">Your progress is saved on this device. This mode is separate from your ordinary quiz library.</div></aside></div></section>
-<div id="editorBackdrop" class="editor-backdrop hide" role="dialog" aria-modal="true"><div id="editorModal" class="editor-modal"></div></div><input id="backupUpload" type="file" accept=".json,application/json" style="display:none"><input id="upload" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"><input id="bulkUpload" type="file" multiple accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" style="display:none"><section id="mythologyStudy" class="hide"><div class="myth-head"><button class="plain" id="mythBack">← Library</button><div class="period-eyebrow">INTERACTIVE STUDY · MYTHOLOGY</div><h1>Greek mythology</h1><p>Explore intertwined divine and heroic genealogies. Choose a tree, then test what you know.</p></div><div class="myth-toolbar"><label>Family tree<select id="mythTree"><option value="divine">Primordials, Titans & Olympians</option><option value="theban">Theban royal house</option><option value="trojan">The house of Troy</option></select></label><div class="period-modes"><button data-mythmode="explore" class="is-active">Explore</button><button data-mythmode="blank">Missing names</button><button data-mythmode="clue">Identify from clues</button></div><button class="secondary" id="mythShuffle">Randomise ↻</button></div><div class="myth-layout"><div class="myth-chart-panel"><div class="myth-chart-tools"><span id="mythTreeDescription">Select a figure to read about them.</span><span id="mythStats"></span></div><div class="myth-scroll"><div class="myth-board" id="mythBoard"><svg id="mythEdges" aria-hidden="true"></svg><div id="mythNodes" class="myth-nodes"></div></div></div></div><aside class="myth-info"><div class="task-eyebrow" id="mythModeLabel">GREEK MYTHOLOGY</div><h2 id="mythPrompt">Select a figure</h2><p id="mythDescription">Click a name in the tree to see their story and relationships.</p><div id="mythInputWrap" class="hide"><label for="mythAnswer">Missing name</label><input id="mythAnswer" placeholder="Type a name" spellcheck="false" autocomplete="off"><button class="primary" id="mythCheck">Check answer</button></div><div id="mythFeedback" class="myth-feedback" aria-live="polite"></div><div class="myth-actions"><button class="secondary" id="mythPrev">← Previous</button><button class="secondary" id="mythNext">Next →</button></div><div class="myth-source">Genealogies follow selected ancient traditions. Variant parentages are noted where relevant; connecting lines simplify complex family relationships.</div></aside></div></section>
-<footer>Quiz Studio · Stored locally · Remember to export a backup</footer></main></div>
+<section id="periodicStudy" class="hide"><div class="period-titleline"><button id="periodBack" class="plain" type="button">← Library</button><div class="period-eyebrow">INTERACTIVE STUDY · CHEMISTRY</div><h1>The periodic table</h1><p id="periodModeCaption">Practice locations, names and chemical symbols.</p></div><div class="period-headrow"><div class="period-modes" role="group" aria-label="Periodic table quiz mode"><button type="button" class="is-active" data-pmode="fill">Fill the table</button><button type="button" data-pmode="clue">Identify from clues</button><button type="button" data-pmode="reference">Explore & revise</button><button type="button" data-pmode="group">Group challenge</button></div><div class="period-controls"><label for="periodScope">Study set</label><select id="periodScope"><option value="core">Essential 40</option><option value="all">All 118</option></select><button id="periodReset" class="period-reset" type="button" title="Clear periodic table progress">Reset</button></div></div><div class="period-workspace"><div class="period-table-panel"><div class="period-topline"><strong>Element positions</strong><span id="periodStat"></span></div><div class="period-progress"><span id="periodBar"></span></div><div class="period-scroll"><div id="periodGroupNumbers" class="period-group-numbers" aria-label="Periodic table group numbers"></div><div id="elementGrid" class="period-grid" role="group" aria-label="Interactive periodic table"></div></div><div class="period-table-footer"><span><i class="key-dot k-blue"></i> s-block</span><span><i class="key-dot k-coral"></i> d-block</span><span><i class="key-dot k-gold"></i> p-block</span><span><i class="key-dot k-purple"></i> f-block</span></div><div id="periodGroupLegend" class="period-group-legend" aria-label="Named periodic table families"></div></div><aside class="period-task"><div id="periodFillTools"><div class="task-eyebrow">FILL MODE</div><h2 id="periodSelected">Select a blank square to answer</h2><p>Type the element's name or symbol. Completed squares stay revealed.</p><label for="periodEntry">Your answer</label><input id="periodEntry" autocomplete="off" spellcheck="false" placeholder="Element name or symbol" disabled><button id="periodCheck" class="primary" disabled>Check answer ↵</button></div><div id="periodClueTools" class="hide"><div class="task-eyebrow">CLUE MODE</div><h2 id="periodClueTitle">Which element is this?</h2><p>Click the element in the table. Every extra clue reduces your points.</p><div id="periodClues"></div><div class="clue-actions"><button id="periodHint" class="secondary">Reveal next clue</button><button id="periodSkip" class="secondary">Skip</button></div><div id="periodClueScore" class="clue-score"></div><div class="clue-jump"><button id="periodPrevious" class="secondary" type="button">← Previous</button><button id="periodRandom" class="secondary" type="button">Random element ↻</button><button id="periodNext" class="primary" type="button">Next →</button></div></div><div id="periodReferenceTools" class="hide"><div class="task-eyebrow">REFERENCE DESK</div><h2 id="periodReferenceTitle">Choose an element</h2><p class="reference-instruction">Select any square to explore its history, discovery and distinguishing properties.</p><div id="periodReferenceBody" class="reference-body"></div><button type="button" class="secondary" id="periodReferenceRandom">Explore random element ↻</button></div><div id="periodGroupTools" class="hide"><div class="task-eyebrow">FAMILY CHALLENGE</div><h2 id="periodGroupTitle">Find an element in this family</h2><p class="reference-instruction">Click any valid member of the named family. Incorrect clicks reveal a hint without revealing the answer.</p><div id="periodGroupQuestion" class="period-group-question"></div><div id="periodGroupResult" class="period-group-result"></div><div class="clue-jump"><button id="periodGroupNext" type="button" class="primary">Next family ↻</button></div></div><div id="periodFeedback" class="period-feedback hide" aria-live="polite"></div><div class="period-tip">Your progress is saved on this device. This mode is separate from your ordinary quiz library.</div></aside></div></section>
+<div id="editorBackdrop" class="editor-backdrop hide" role="dialog" aria-modal="true"><div id="editorModal" class="editor-modal"></div></div><input id="backupUpload" type="file" accept=".json,application/json" style="display:none"><input id="upload" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"><input id="universalUpload" type="file" multiple accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" style="display:none"><input id="bulkUpload" type="file" multiple accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" style="display:none"><footer>Quiz Studio · Stored locally · Remember to export a backup</footer></main></div>
 <script>
 const BUNDLED=[];
 const $=x=>document.getElementById(x);
@@ -249,6 +251,7 @@ function renderLibrary(){
   menu.append(panel);actions.append(menu);
   card.append(main,progress,actions);list.append(card)
  }
+ refreshBulkMoveControls();
 
 }
 function deleteMixedQuiz(id){const quiz=custom.find(q=>q.id===id);if(!quiz||!(quiz.temporary||quiz.id.startsWith('mixed-')))return;
@@ -344,7 +347,14 @@ const libraryImportSources = [
   {test:/nobel_level_1_5/i,subject:'Literature',family:'Nobel Prize in Literature',level:'Level 1.5',kind:'literature'},
   {test:/nobel_level_1/i,subject:'Literature',family:'Nobel Prize in Literature',level:'Level 1',kind:'literature'},
 ];
-function sourceSpecification(name){return libraryImportSources.find(s=>s.test.test(name))||null}
+function sourceSpecification(name){
+ const known=libraryImportSources.find(s=>s.test.test(name));if(known)return known;
+ // Chemistry source packs have metadata and stable filename conventions.
+ // Accept both original and recognition-corrected chemistry files.
+ const m=name.match(/^Chemistry_(.+?)_(Level_[12])_(?:Recognition_)?(?:Anki|Quiz_Studio)\.(?:tsv|csv)$/i);
+ if(m){const family=m[1].replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());return {subject:'Chemistry',family,level:m[2].replace('_',' '),kind:'chemistry'};}
+ return null;
+}
 function folderForName(name,parent){let f=folders.find(f=>f.parent===parent&&f.name===name);if(f)return f.id;const id='study-folder-'+Math.random().toString(36).slice(2)+Date.now();folders.push({id,name,parent});return id}
 function cleanAnki(s){const tmp=document.createElement('div');tmp.innerHTML=String(s??'').replace(/<br\s*\/?\s*>/gi,'\n').replace(/<\/p>/gi,'\n').replace(/<\/div>/gi,'\n');return (tmp.textContent||'').replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim()}
 function splitAnswerHTML(s){const str=String(s||'');if(!/<[a-z][^>]*>/i.test(str))return{answer:cleanAnki(str),extra:''};const div=document.createElement('div');div.innerHTML=str;const bold=div.querySelector('b,strong');if(bold){const answer=(bold.textContent||'').trim();bold.remove();const rest=cleanAnki(div.innerHTML);return{answer,extra:rest}}return{answer:cleanAnki(str),extra:''}}
@@ -360,7 +370,7 @@ function readAnkiFile(file){return file.text().then(text=>{
   let data=containsHeader?rows.slice(1):rows;
   const col=(...arr)=>header.findIndex(x=>arr.includes(x));const qi=col('front','hint','question','prompt'),ai=col('back','answer'),ei=col('extra','explanation'),ti=col('tags','tag'),di=col('deck');
   const spec=sourceSpecification(file.name);
-  if(!spec)throw Error('Unrecognised source: '+file.name+'. Use the ordinary Import a quiz button for unrelated decks.');
+  if(!spec)throw Error('Legacy source not recognised: '+file.name+'. Use More → Bulk import & organise for new subject packs.');
   const found=[];
   for(const row of data){if(row.length<2)continue;const q=cleanAnki(row[qi<0?0:qi]);const back=splitAnswerHTML(row[ai<0?1:ai]);const extra=cleanAnki(ei>=0?row[ei]:'')||back.extra;
     if(!q||!back.answer)continue;
@@ -368,7 +378,7 @@ function readAnkiFile(file){return file.text().then(text=>{
     let sub='';if(spec.kind==='country')sub=(deck.match(/::([^:]+)::Level\s*1(?:\.5)?/i)||[])[1]||(rawTag.match(/Country::([^\s]+)/i)||[])[1]||'General';
     if(spec.kind==='era')sub=(deck.match(/::(Medieval[^:]*|Renaissance[^:]*|Baroque|Classical|Romantic|Modern[^:]*)$/i)||[])[1]||(rawTag.match(/Era::([^\s]+)/i)||[])[1]||'General';
     sub=sub.replace(/_/g,' ').trim();
-    const card={q,a:back.answer,extra,tag:rawTag,difficulty:'unrated'};card.difficulty=contextualDifficulty(card,spec.level);found.push({card,sub})
+    const card={q,a:back.answer,extra,tag:rawTag,difficulty:'unrated'};const taggedDiff=(rawTag.match(/Difficulty::(green|orange|red|purple)/i)||[])[1];card.difficulty=taggedDiff?taggedDiff.toLowerCase():contextualDifficulty(card,spec.level);found.push({card,sub})
   }
   if(!found.length)throw Error(file.name+': no valid question-answer pairs');return{spec,found,filename:file.name};
 })}
@@ -421,6 +431,123 @@ $('backupBtn').onclick=downloadBackup;
 $('restoreBtn').onclick=()=>$('backupUpload').click();
 $('backupUpload').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.format!=='quiz-studio-backup'||!Array.isArray(obj.custom)||!Array.isArray(obj.folders)||!obj.sessions||typeof obj.sessions!=='object'||!obj.folderAssignments||typeof obj.folderAssignments!=='object')throw Error('Not a valid Quiz Studio backup.');for(const q of obj.custom){if(typeof q.id!=='string'||!Array.isArray(q.cards))throw Error('A quiz is malformed.')}if(!confirm(`Restore backup from ${obj.createdAt||'unknown date'}? This REPLACES your current imported quizzes, folders and study progress. Export your current backup first if you may need it.`))return;custom=obj.custom;sessions=obj.sessions;folders=obj.folders;folderAssignments=obj.folderAssignments;difficultyRatings=obj.difficultyRatings||{};hiddenBundled=obj.hiddenBundled||[];quizHistory=obj.quizHistory||{};if(obj.periodicData&&typeof obj.periodicData==='object')localStorage.setItem('quiz-studio-periodic-v1',JSON.stringify(obj.periodicData));if(obj.mythologyData&&typeof obj.mythologyData==='object')localStorage.setItem('quiz-studio-mythology-v1',JSON.stringify(obj.mythologyData));currentFolder='root';save();searchText='';$('librarySearch').value='';renderLibrary();alert('Backup restored: '+custom.length+' imported/mixed quizzes and '+folders.length+' folders.')}catch(err){alert('Restore failed: '+err.message)}finally{e.target.value=''}};
 $('moreLibraryBtn').onclick=()=>{const e=$('libraryMore');e.classList.toggle('hide');$('moreLibraryBtn').setAttribute('aria-expanded',String(!e.classList.contains('hide')))};document.addEventListener('click',e=>{if(!e.target.closest('.more-wrap')){$('libraryMore').classList.add('hide');$('moreLibraryBtn').setAttribute('aria-expanded','false')}if(!e.target.closest('.quiz-menu'))document.querySelectorAll('.quiz-menu[open]').forEach(x=>x.open=false)});$('navAll').onclick=()=>goFolder('root');$('navCollapse').onclick=()=>{const allExpanded=folders.some(f=>expandedFolders[f.id]!==false);for(const f of folders)expandedFolders[f.id]=!allExpanded;renderSidebar()};renderLegend();updateStorageStatus();
+
+// V5: Universal structured imports, independent of a hard-coded list of source filenames.
+const selectedQuizIds=new Set();
+const squashName=name=>String(name||'').replace(/\.[^.]+$/,'').replace(/^\s+|\s+$/g,'');
+const readableName=name=>String(name||'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/\b\w/g,x=>x.toUpperCase());
+const normaliseImportPath=input=>String(input||'').split(/\s*(?:::|\/|>)\s*/).map(x=>x.trim()).filter(Boolean).filter(x=>x!=='All quizzes'&&x!=='root');
+function inferImportDestination(filename,rows,deckIndex){
+  const firstDeck=deckIndex>=0?(rows.find(row=>String(row[deckIndex]||'').trim())||[])[deckIndex]:'';
+  if(firstDeck){const path=normaliseImportPath(firstDeck);if(path.length)return path;}
+  const spec=sourceSpecification(filename);
+  if(spec)return [spec.subject,spec.family,spec.level];
+  // Generic filenames: Topic_Subtopic_Level_1(.5)_Anki.tsv or Topic__Subtopic__Level_1.csv
+  const name=squashName(filename).replace(/_(Recognition_)?(Anki|Quiz_Studio)$/i,'').replace(/_Recognition$/i,'');
+  const m=name.match(/^(.*?)[_-]Level[_ -]?(1(?:[._]5)?|2|3|4)$/i);
+  if(m){const parts=m[1].includes('__')?m[1].split('__'):m[1].split(/[_-]+/);const subject=readableName(parts.shift()||'Imports');const family=readableName(parts.join(' ')||'General');return[subject,family,'Level '+m[2].replace('_','.')];}
+  if(name.includes('__'))return normaliseImportPath(name.replace(/__/g,'::')).map(readableName);
+  return currentFolder==='root'?['Imports']:visibleParents(currentFolder).map(f=>f.name);
+}
+function importFileFingerprint(cards){
+  // A stable hash of question/answer contents: catches exact duplicates even if renamed.
+  let h=2166136261;const text=cards.map(c=>[c.q,c.a,c.extra,c.tag,c.difficulty].join('\u241f')).join('\u241e');
+  for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'-'+cards.length;
+}
+async function parseUniversalImportFile(file){
+  const text=(await file.text()).replace(/^\uFEFF/,'');
+  const meta=text.split(/\r?\n/).filter(line=>/^#(?:separator|columns|html|tags column|deck column):/i.test(line));
+  const body=text.split(/\r?\n/).filter(line=>!line.startsWith('#')).join('\n');
+  const sep=meta.some(x=>/^#separator:tab/i.test(x))?'\t':(meta.some(x=>/^#separator:comma/i.test(x))?',':(file.name.toLowerCase().endsWith('.tsv')?'\t':(body.split('\n')[0].includes('\t')?'\t':',')));
+  const rows=parseDelimited(body,sep);if(!rows.length)throw Error('Empty file');
+  const declared=meta.find(x=>/^#columns:/i.test(x));
+  const headerFromMeta=declared?declared.slice(declared.indexOf(':')+1).split('\t').map(x=>x.toLowerCase().trim()):null;
+  const first=rows[0].map(x=>String(x).trim().toLowerCase());
+  const colnames=['hint','front','question','prompt','answer','back','extra','explanation','tags','tag','difficulty','level','rating','deck'];
+  const firstIsHeader=first.some(x=>['hint','front','question','prompt'].includes(x))&&first.some(x=>['answer','back'].includes(x));
+  const header=headerFromMeta||((firstIsHeader)?first:['front','back','extra','tags','deck']);
+  const get=(...names)=>header.findIndex(x=>names.includes(x));
+  const qi=get('hint','front','question','prompt'),ai=get('answer','back'),ei=get('extra','explanation'),ti=get('tags','tag'),di=get('difficulty','rating'),de=get('deck');
+  if(qi<0||ai<0)throw Error('Could not identify Question/Answer columns');
+  const data=firstIsHeader?rows.slice(1):rows;
+  const cards=[];let blank=0;const deckValues=new Set();
+  for(const row of data){if(row.length<2)continue;const q=cleanAnki(row[qi]||'');const answer=splitAnswerHTML(row[ai]||'');if(!q||!answer.answer){blank++;continue;}
+    const tag=ti>=0?cleanAnki(row[ti]||''):'';const rawDiff=di>=0?String(row[di]||''):(tag.match(/Difficulty::(green|orange|red|purple)/i)||[])[1]||'';
+    const difficulty=['green','orange','red','purple'].includes(rawDiff.toLowerCase())?rawDiff.toLowerCase():'unrated';
+    if(de>=0&&String(row[de]||'').trim())deckValues.add(String(row[de]).trim());
+    cards.push({q,a:answer.answer,extra:cleanAnki(ei>=0?row[ei]||'':'')||answer.extra,tag,difficulty});
+  }
+  if(!cards.length)throw Error('No valid question-and-answer rows');
+  const path=inferImportDestination(file.name,data,de);
+  let label=squashName(file.name).replace(/_(Recognition_)?(Anki|Quiz_Studio)$/i,'').replace(/_Recognition$/i,'');
+  label=readableName(label).replace(/\bLevel (\d)(?: (\d))?\b/g,(m,a,b)=>'Level '+a+(b?'.'+b:''));
+  if(deckValues.size>1)throw Error('Multiple Deck values in one file. Split it by deck first; otherwise questions would be placed in the wrong folder.');
+  return {name:file.name,label,cards,path:path.length?path:['Imports'],blank,hash:importFileFingerprint(cards)};
+}
+function ensureFolderPath(parts){let parent='root';for(const segment of parts){let found=folders.find(f=>f.parent===parent&&f.name.toLowerCase()===segment.toLowerCase());if(!found){const id='folder-import-'+Date.now()+'-'+Math.random().toString(36).slice(2);found={id,name:segment,parent};folders.push(found)}parent=found.id;}return parent;}
+function importAlreadyPresent(item){return custom.some(q=>(q.importFingerprint&&q.importFingerprint===item.hash)||importFileFingerprint(q.cards||[])===item.hash);}
+function changeBulkNotice(message,problem=false){const el=$('bulkNotice');el.classList.remove('hide');el.replaceChildren();el.textContent=message;el.style.background=problem?'#faeaea':'';}
+function previewUniversalImport(items,errors){
+  editorMarkup('Bulk import & organise','<p class="edit-help">Review the destination folders before importing. A folder path such as <b>Chemistry / Organic Chemistry / Level 1</b> will be created automatically. No files are uploaded to GitHub or any server.</p><div id="universalPreview"></div><div id="universalImportActions" class="editor-actions"></div>');
+  const area=$('universalPreview'),actions=$('universalImportActions');
+  if(errors.length){const warn=document.createElement('div');warn.className='bulk-import-warning';warn.textContent=errors.length+' file(s) could not be read: '+errors.join(' | ');area.append(warn)}
+  const status=document.createElement('p');status.className='edit-help';status.textContent=items.length+' file(s) ready · '+items.reduce((s,x)=>s+x.cards.length,0)+' questions. Existing identical quizzes are skipped.';area.append(status);
+  const rows=[];
+  for(const item of items){const line=document.createElement('div');line.className='universal-import-row';
+    const title=document.createElement('strong');title.textContent=item.name;
+    const count=document.createElement('small');count.textContent=item.cards.length+' questions'+(item.blank?' · '+item.blank+' blank row(s) skipped':'')+(importAlreadyPresent(item)?' · ALREADY IMPORTED':'');
+    const label=document.createElement('label');label.textContent='Destination folder path';
+    const dest=document.createElement('input');dest.value=item.path.join(' / ');dest.setAttribute('aria-label','Destination for '+item.name);dest.spellcheck=false;label.append(dest);
+    const nameLabel=document.createElement('label');nameLabel.textContent='Quiz name';const name=document.createElement('input');name.value=item.label;name.maxLength=160;nameLabel.append(name);
+    const include=document.createElement('input');include.type='checkbox';include.checked=!importAlreadyPresent(item);include.setAttribute('aria-label','Import '+item.name);
+    const checkrow=document.createElement('label');checkrow.className='import-checkbox';checkrow.append(include,document.createTextNode(' Include this file'));line.append(title,count,label,nameLabel,checkrow);area.append(line);
+    rows.push({item,dest,name,include});
+  }
+  const cancel=document.createElement('button');cancel.className='secondary';cancel.textContent='Cancel';cancel.onclick=closeQuizEditor;actions.append(cancel);
+  const confirm=document.createElement('button');confirm.className='primary';confirm.textContent='Import selected files';actions.append(confirm);
+  confirm.onclick=()=>{
+    const chosen=rows.filter(x=>x.include.checked);if(!chosen.length){alert('No files selected.');return}
+    const requests=[];for(const r of chosen){const path=normaliseImportPath(r.dest.value),name=r.name.value.trim();if(!path.length||!name){alert('Every selected quiz needs a name and at least one folder.');return}if(path.length>8){alert('Folder nesting is limited to eight levels.');return}if(path.some(x=>x.length>90)){alert('Folder names must be 90 characters or shorter.');return}requests.push({item:r.item,name,path})}
+    const before=JSON.stringify(savedData()),priorCustom=custom.slice(),priorFolders=folders.slice(),priorAssign={...folderAssignments};
+    let added=0,skipped=0;
+    for(const r of requests){if(importAlreadyPresent(r.item)){skipped++;continue}
+      const parent=ensureFolderPath(r.path),id='import-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+      custom.push({id,name:r.name,subject:r.path[0],cards:r.item.cards,importFingerprint:r.item.hash,importedFilename:r.item.name});folderAssignments[id]=parent;added++;
+    }
+    try{
+      localStorage.setItem(KEY,JSON.stringify(savedData()));
+      const confirmed=JSON.parse(localStorage.getItem(KEY)||'{}');if(!Array.isArray(confirmed.custom)||confirmed.custom.length!==custom.length)throw Error('Storage verification failed');
+      updateStorageStatus();closeQuizEditor();goFolder('root');changeBulkNotice('Imported '+added+' quizzes ('+requests.filter(r=>!priorCustom.some(q=>importFileFingerprint(q.cards||[])===r.item.hash)).reduce((n,r)=>n+r.item.cards.length,0)+' questions). '+skipped+' exact duplicates skipped. Export a backup now.');
+    }catch(err){custom=priorCustom;folders=priorFolders;folderAssignments=priorAssign;try{localStorage.setItem(KEY,before)}catch{};renderLibrary();alert('Nothing imported: storage could not save safely. Export a backup or free browser storage. Details: '+err.message)}
+  };
+}
+$('universalImportBtn').onclick=()=>{$('libraryMore').classList.add('hide');$('universalUpload').click()};
+$('universalUpload').onchange=async e=>{
+ const files=[...e.target.files];e.target.value='';if(!files.length)return;
+ const items=[],errors=[];for(const file of files){try{items.push(await parseUniversalImportFile(file))}catch(err){errors.push(file.name+': '+(err.message||err))}}
+ if(!items.length){changeBulkNotice('No quizzes imported. '+errors.join(' | '),true);return}
+ previewUniversalImport(items,errors);
+};
+function refreshBulkMoveControls(){
+ const cards=$('cards'),rows=[...cards.querySelectorAll('.library-card')];
+ const visibleQuizzes=searchText?all().filter(q=>[q.name,q.subject,folderPath(folderAssignments[q.id]||'root'),...q.cards.flatMap(c=>[c.q,c.a,c.extra||'',c.tag||''])].join(' ').toLowerCase().includes(searchText)):folderContents(currentFolder);
+ const matchByName=new Map();for(const q of visibleQuizzes){const k=q.name+'|'+q.cards.length;if(!matchByName.has(k))matchByName.set(k,[]);matchByName.get(k).push(q.id)}
+ for(const card of rows){const heading=card.querySelector('.quiz-row-heading h2');if(!heading)continue;const key=heading.textContent+'|'+((card.querySelector('.quiz-row-meta')?.textContent.match(/^(\d+) questions/)||[])[1]||'');const ids=matchByName.get(key)||[];const id=ids.shift();if(!id)continue;
+  const label=document.createElement('label');label.className='bulk-select-control';const check=document.createElement('input');check.type='checkbox';check.checked=selectedQuizIds.has(id);check.setAttribute('aria-label','Select '+heading.textContent);check.onchange=()=>{if(check.checked)selectedQuizIds.add(id);else selectedQuizIds.delete(id);drawBulkMoveToolbar()};label.append(check);card.prepend(label);
+ }
+ drawBulkMoveToolbar();
+}
+function drawBulkMoveToolbar(){const el=$('bulkMoveBar');el.replaceChildren();el.classList.toggle('hide',!$('cards').querySelector('.library-card'));if(el.classList.contains('hide'))return;
+ const visibleChecks=[...$('cards').querySelectorAll('.bulk-select-control input')];const selectAll=document.createElement('label');selectAll.className='bulk-select-all';const toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=visibleChecks.length>0&&visibleChecks.every(c=>c.checked);toggle.onchange=()=>{for(const c of visibleChecks){if(c.checked!==toggle.checked){c.checked=toggle.checked;c.dispatchEvent(new Event('change'))}}};selectAll.append(toggle,document.createTextNode(' Select visible'));el.append(selectAll);
+ const count=document.createElement('span');count.textContent=selectedQuizIds.size+' selected';el.append(count);
+ const target=document.createElement('select');target.setAttribute('aria-label','Destination for selected quizzes');for(const f of [{id:'root',name:'All quizzes'},...folders.map(f=>({id:f.id,name:folderPath(f.id)}))]){const opt=document.createElement('option');opt.value=f.id;opt.textContent=f.name;target.append(opt)}target.value=currentFolder;el.append(target);
+ const move=document.createElement('button');move.className='secondary';move.textContent='Move selected';move.disabled=!selectedQuizIds.size;move.onclick=()=>{
+   const valid=[...selectedQuizIds].filter(id=>all().some(q=>q.id===id));if(!valid.length){selectedQuizIds.clear();drawBulkMoveToolbar();return}
+   for(const id of valid)folderAssignments[id]=target.value;selectedQuizIds.clear();save();renderLibrary();changeBulkNotice('Moved '+valid.length+' quizzes to '+folderPath(target.value)+'.');
+ };el.append(move);
+ const clear=document.createElement('button');clear.className='secondary';clear.textContent='Clear selection';clear.disabled=!selectedQuizIds.size;clear.onclick=()=>{selectedQuizIds.clear();renderLibrary()};el.append(clear);
+}
+
 renderLibrary();
 </script>
 <script>
@@ -437,9 +564,28 @@ if ('serviceWorker' in navigator && location.protocol==='https:') {
   const PKEY='quiz-studio-periodic-v1';
   const byNum=new Map(ELEMENTS.map(e=>[e.n,e]));
   const saved=(()=>{try{return JSON.parse(localStorage.getItem(PKEY)||'{}')}catch{return {}}})();
-  const ps={mode:'fill',scope:'core',answers:saved.answers||{},finished:saved.finished||[],active:null,clue:0,rounds:saved.rounds||[],visited:new Set(),feedback:'',feedbackTone:'',lastPicked:null,ordered:[],cursor:-1,wrong:0,refSelect:1};
+  const ps={mode:'fill',scope:'core',answers:saved.answers||{},finished:saved.finished||[],active:null,clue:0,rounds:saved.rounds||[],visited:new Set(),feedback:'',feedbackTone:'',lastPicked:null,ordered:[],cursor:-1,wrong:0,refSelect:1,groupIndex:0,groupWins:0,groupAttempts:0,groupFeedback:'',groupSolved:false};
   const $p=x=>document.getElementById(x);
   const tidy=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const NAMED_GROUPS=[
+    {id:'alkali',name:'Alkali metals',members:[3,11,19,37,55,87],desc:'Group 1, excluding hydrogen. Soft, reactive metals; generally form +1 ions.'},
+    {id:'earth',name:'Alkaline earth metals',members:[4,12,20,38,56,88],desc:'Group 2 metals. Usually form +2 ions; examples include magnesium and calcium.'},
+    {id:'boron',name:'Boron group',members:[5,13,31,49,81,113],desc:'Group 13. Boron is a metalloid while many heavier members are metallic.'},
+    {id:'carbon',name:'Carbon group',members:[6,14,32,50,82,114],desc:'Group 14. Carbon and silicon are especially important for life and technology.'},
+    {id:'pnict',name:'Pnictogens',members:[7,15,33,51,83,115],desc:'Group 15, the nitrogen group. Valence configuration commonly ns²np³.'},
+    {id:'chalc',name:'Chalcogens',members:[8,16,34,52,84,116],desc:'Group 16, the oxygen group. Oxygen and sulfur are familiar members.'},
+    {id:'halo',name:'Halogens',members:[9,17,35,53,85,117],desc:'Group 17. Reactive nonmetals with familiar molecular forms F₂, Cl₂, Br₂ and I₂.'},
+    {id:'noble',name:'Noble gases',members:[2,10,18,36,54,86,118],desc:'Group 18. Outer shells tend to be complete; xenon can form compounds.'},
+    {id:'transition',name:'Transition block',members:[],desc:'The d-block occupies groups 3–12. Some detailed classifications of transition metals vary.'},
+    {id:'lanth',name:'Lanthanoids',members:Array.from({length:15},(_,i)=>57+i),desc:'The 15 elements from lanthanum to lutetium, often associated with the rare earths.'},
+    {id:'actin',name:'Actinoids',members:Array.from({length:15},(_,i)=>89+i),desc:'The 15 elements from actinium to lawrencium; most are radioactive.'}
+  ];
+  NAMED_GROUPS.find(g=>g.id==='transition').members=ELEMENTS.filter(e=>e.g>=3&&e.g<=12&&e.row<=7).map(e=>e.n);
+  const namedFor=e=>NAMED_GROUPS.filter(g=>g.members.includes(e.n));
+  function groupName(e){return namedFor(e).map(g=>g.name).join(' · ')||(e.n===1?'Hydrogen (nonmetal; sits above group 1)':'Group '+(e.g||'—'))}
+  function groupRound(){const g=NAMED_GROUPS[ps.groupIndex % NAMED_GROUPS.length];return g}
+  function newGroupRound(){ps.groupIndex=(ps.groupIndex+1+Math.floor(Math.random()*Math.max(1,NAMED_GROUPS.length-1)))%NAMED_GROUPS.length;ps.groupFeedback='';ps.groupSolved=false;ps.lastPicked=null;ps.feedback='';}
+  function drawGroupLegend(){const d=$p('periodGroupLegend');d.replaceChildren();for(const g of NAMED_GROUPS){const b=document.createElement('button');b.type='button';b.className='family-chip';b.textContent=g.name;b.title=g.desc;b.onclick=()=>{ps.mode='reference';ps.refSelect=g.members[0];ps.feedback='';renderPeriodic()};d.append(b)}}
   const persist=()=>{try{localStorage.setItem(PKEY,JSON.stringify({answers:ps.answers,finished:ps.finished,rounds:ps.rounds}))}catch(e){console.warn('Periodic progress not saved',e)}};
   const pool=()=>ps.scope==='core'?CORE:ELEMENTS.map(e=>e.n);
   function showPeriodic(){
@@ -458,7 +604,7 @@ if ('serviceWorker' in navigator && location.protocol==='https:') {
   $p('periodScope').onchange=e=>{ps.scope=e.target.value;ps.active=null;ps.ordered=[];ps.cursor=-1;ps.feedback='';if(ps.mode==='clue')pickRound('random');renderPeriodic()};
   $p('periodHint').onclick=()=>{ps.clue=Math.min(2,ps.clue+1);ps.feedback='';renderPeriodic()};
   $p('periodSkip').onclick=()=>{if(ps.active!==null){ps.rounds.push({n:ps.active,correct:false,skipped:true,clues:ps.clue+1,at:new Date().toISOString()});persist();pickRound('next');renderPeriodic()}};
-  $p('periodNext').onclick=()=>{pickRound('next');renderPeriodic()};$p('periodPrevious').onclick=()=>{pickRound('previous');renderPeriodic()};$p('periodRandom').onclick=()=>{pickRound('random');renderPeriodic()};$p('periodReferenceRandom').onclick=()=>{ps.refSelect=pool()[Math.floor(Math.random()*pool().length)];renderPeriodic()};
+  $p('periodNext').onclick=()=>{pickRound('next');renderPeriodic()};$p('periodPrevious').onclick=()=>{pickRound('previous');renderPeriodic()};$p('periodRandom').onclick=()=>{pickRound('random');renderPeriodic()};$p('periodGroupNext').onclick=()=>{newGroupRound();renderPeriodic()};$p('periodReferenceRandom').onclick=()=>{ps.refSelect=pool()[Math.floor(Math.random()*pool().length)];renderPeriodic()};
   $p('periodReset').onclick=()=>{if(!confirm('Clear periodic-table progress for the selected scope? Your ordinary Quiz Studio quizzes are unaffected.'))return;for(const n of pool()){delete ps.answers[n]}ps.finished=[];ps.rounds=[];ps.active=null;ps.feedback='';ps.visited.clear();ps.ordered=[];ps.cursor=-1;ps.wrong=0;persist();renderPeriodic()};
   $p('periodEntry').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();checkFill()}};
   $p('periodCheck').onclick=checkFill;
@@ -485,6 +631,12 @@ if ('serviceWorker' in navigator && location.protocol==='https:') {
   }
   function onCell(n){
     if(ps.mode==='reference'){ps.refSelect=n;renderPeriodic();return}
+    if(ps.mode==='group'){
+      if(ps.groupSolved)return;const g=groupRound();ps.groupAttempts++;ps.lastPicked=n;
+      if(g.members.includes(n)){ps.groupWins++;ps.groupSolved=true;ps.groupFeedback='Correct — '+byNum.get(n).name+' belongs to '+g.name+'. '+g.desc;ps.feedbackTone='good';}
+      else{ps.groupFeedback='Not quite. '+g.desc;ps.feedbackTone='bad';}
+      ps.feedback='';renderPeriodic();return;
+    }
     if(ps.mode==='fill'){
       if(!pool().includes(n)||ps.answers[n])return;
       ps.active=n;ps.feedback='';renderPeriodic();$p('periodEntry').focus({preventScroll:true});return;
@@ -504,15 +656,16 @@ if ('serviceWorker' in navigator && location.protocol==='https:') {
     }
     renderPeriodic();
   }
+  function groupHeader(){const host=$p('periodGroupNumbers');host.replaceChildren();for(let i=1;i<=18;i++){const t=document.createElement('span');const matching=NAMED_GROUPS.find(g=>g.members.some(n=>byNum.get(n)?.g===i));t.title=matching?matching.name:'Group '+i;t.textContent=i;t.style.gridColumn=i;host.append(t)}}
   function drawTable(){
     const grid=$p('elementGrid');grid.replaceChildren();const targets=new Set(pool());
     for(const e of ELEMENTS){
       const cell=document.createElement('button');cell.type='button';cell.className='element-cell cat-'+e.cat.replace(/[^a-z]+/g,'-');
-      cell.style.gridRow=e.row;cell.style.gridColumn=e.col;cell.title=e.name+' · '+e.n;
+      cell.style.gridRow=e.row;cell.style.gridColumn=e.col;cell.title=e.name+' · '+e.n+' · '+groupName(e);
       if(ps.mode==='fill'&&targets.has(e.n)&&!ps.answers[e.n])cell.classList.add('is-blank');
       if(ps.mode==='fill'&&!targets.has(e.n))cell.classList.add('out-scope');
       if(ps.mode==='fill'&&ps.answers[e.n])cell.classList.add('is-done');
-      if(ps.mode==='clue'&&ps.lastPicked===e.n)cell.classList.add('was-picked');if(ps.mode==='reference'&&ps.refSelect===e.n)cell.classList.add('is-selected');
+      if(ps.mode==='clue'&&ps.lastPicked===e.n)cell.classList.add('was-picked');if(ps.mode==='reference'&&ps.refSelect===e.n)cell.classList.add('is-selected');if(ps.mode==='group'&&ps.lastPicked===e.n)cell.classList.add('was-picked');
       if(ps.active===e.n&&ps.mode==='fill')cell.classList.add('is-selected');
       const small=document.createElement('span');small.className='element-atomic';small.textContent=e.n;
       const sym=document.createElement('b');sym.textContent=ps.mode==='fill'&&targets.has(e.n)&&!ps.answers[e.n]?'·':e.s;
@@ -529,7 +682,7 @@ if ('serviceWorker' in navigator && location.protocol==='https:') {
     $p('periodReferenceTitle').textContent=e.name+' · '+e.s;
     const body=$p('periodReferenceBody');body.replaceChildren();
     const line=(label,value)=>{const d=document.createElement('div');d.className='reference-pair';const k=document.createElement('span');k.textContent=label;const v=document.createElement('strong');v.textContent=value;d.append(k,v);body.append(d)};
-    line('Atomic number',String(e.n));line('Group / period',(e.g||'f-block')+' / '+e.p);line('Classification',e.cat);
+    line('Atomic number',String(e.n));line('Group / period',(e.g||'f-block')+' / '+e.p);line('Group name',groupName(e));line('Classification',e.cat);const family=namedFor(e)[0];if(family){const gg=document.createElement('p');gg.className='reference-facts';gg.textContent=family.desc;body.append(gg)}
     line('Discovery / first identification',rec?rec[0]:'See historical notes');line('Date',rec?rec[1]:'Varies by isolation and identification');
     const factsText=document.createElement('p');factsText.className='reference-facts';factsText.textContent=rec?rec[2]:(CLUES[e.n]?CLUES[e.n][0]:('An element of the '+e.cat+' family. Situated in period '+e.p+'.'));body.append(factsText);
     if(!rec){const note=document.createElement('small');note.className='reference-note';note.textContent='Detailed discovery attribution for this element has not yet been curated. No discoverer is invented.';body.append(note)}
@@ -538,11 +691,11 @@ if ('serviceWorker' in navigator && location.protocol==='https:') {
     if($p('periodicStudy').classList.contains('hide'))return;
     $p('periodScope').value=ps.scope;
     document.querySelectorAll('[data-pmode]').forEach(b=>b.classList.toggle('is-active',b.dataset.pmode===ps.mode));
-    $p('periodModeCaption').textContent=ps.mode==='fill'?'Fill the selected blanks by name or chemical symbol.':ps.mode==='clue'?'Read the clues and click the correct element.':'Explore the table as a reference atlas of element discoveries and quiz-worthy facts.';
+    $p('periodModeCaption').textContent=ps.mode==='fill'?'Fill the selected blanks by name or chemical symbol.':ps.mode==='clue'?'Read the clues and click the correct element.':ps.mode==='group'?'Identify named groups, their members and characteristic chemistry.':'Explore the table as a reference atlas of element discoveries and quiz-worthy facts.';
     $p('periodFillTools').classList.toggle('hide',ps.mode!=='fill');
-    $p('periodClueTools').classList.toggle('hide',ps.mode!=='clue');$p('periodReferenceTools').classList.toggle('hide',ps.mode!=='reference');
+    $p('periodClueTools').classList.toggle('hide',ps.mode!=='clue');$p('periodReferenceTools').classList.toggle('hide',ps.mode!=='reference');$p('periodGroupTools').classList.toggle('hide',ps.mode!=='group');
     const nums=pool(),complete=nums.filter(n=>ps.answers[n]).length;
-    $p('periodStat').textContent=ps.mode==='fill'?complete+' / '+nums.length+' filled':ps.rounds.length+' attempts · '+(ps.rounds.length?Math.round(ps.rounds.filter(r=>r.correct).length/ps.rounds.length*100):0)+'% correct';
+    $p('periodStat').textContent=ps.mode==='fill'?complete+' / '+nums.length+' filled':ps.mode==='group'?ps.groupWins+' / '+ps.groupAttempts+' group clicks correct':ps.rounds.length+' attempts · '+(ps.rounds.length?Math.round(ps.rounds.filter(r=>r.correct).length/ps.rounds.length*100):0)+'% correct';
     const bar=$p('periodBar');bar.style.width=ps.mode==='fill'?(complete/nums.length*100)+'%':'0%';bar.parentElement.classList.toggle('hide',ps.mode!=='fill');
     if(ps.mode==='clue'&&ps.active===null&&!ps.feedback)pickRound('random');
     if(ps.mode==='fill'){
@@ -554,9 +707,14 @@ if ('serviceWorker' in navigator && location.protocol==='https:') {
       if(ps.active!==null){facts(ps.active).slice(0,ps.clue+1).forEach((t,i)=>{const item=document.createElement('div');item.className='clue-line';const step=document.createElement('span');step.textContent=String(i+1).padStart(2,'0');const body=document.createElement('p');body.textContent=t;item.append(step,body);clues.append(item)})}
       $p('periodHint').disabled=ps.clue>=2||ps.active===null;
       $p('periodClueScore').textContent=ps.active===null?'Choose Next, Previous or Random to continue.':Math.max(1,3-ps.clue-ps.wrong)+' points available · '+(ps.cursor+1)+' / '+ps.ordered.length;
+    }else if(ps.mode==='group'){
+      const g=groupRound();$p('periodGroupTitle').textContent='Find a '+g.name.toLowerCase()+' element';
+      $p('periodGroupQuestion').textContent=g.name;
+      const outcome=$p('periodGroupResult');outcome.textContent=ps.groupFeedback||g.desc;
+      outcome.className='period-group-result '+(ps.groupFeedback?(ps.feedbackTone==='good'?'result-good':'result-bad'):'');
     }else{renderReference()}
     const f=$p('periodFeedback');f.textContent=ps.feedback;f.className='period-feedback '+(ps.feedback?'':'hide')+' '+ps.feedbackTone;
-    drawTable();
+    groupHeader();drawTable();drawGroupLegend();
   }
 })();
-</script><script src="./mythology.js"></script></body></html>
+</script></body></html>
